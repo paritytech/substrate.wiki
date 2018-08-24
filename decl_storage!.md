@@ -1,4 +1,4 @@
-`decl_storage!` is a macro that defines module specific data entries to be stored on-chain.
+`decl_storage!` is a macro that defines module specific data entries to be stored on-chain. It is part of the initial set of runtime module libraries included in this repository, but is not required for substrate runtimes and is purely a tool for convenience.
 
 ### Introduction to persistent storage
 
