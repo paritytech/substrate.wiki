@@ -1,4 +1,4 @@
-`impl_stubs!` is a macro that defines entry points to the runtime.
+`impl_stubs!` is a macro that defines entry points to the runtime. It is just one way to define external WASM entry points, which can also be done manually.
 
 Runtime may be seen as an independent library with quite a thin API. Almost all interaction between Substrate and runtime is done by calling one of the functions defined in the `impl_stubs!`.
 
