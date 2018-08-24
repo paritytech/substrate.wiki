@@ -1,0 +1,17 @@
+_Extrinsic_ is a generalization of the _transaction_ term from the blockchain world.
+
+In classic blockchains, blocks usually contain transactions to transfer funds from one account to another. But Substrate is way more flexible than that. Basically, Substrate itself neither expects nor defines any specific format for extrinsic. To reflect that, we use the term _extrinsic_ (as opposed to intrinsic) meaning that it's something from the outer world. 
+
+However, default runtime for Polkadot defines extrinsics to be of a certain format. For more info, see [Extrinsic Format](https://github.com/paritytech/substrate/wiki/Extrinsic-format).
+
+Extrinsics are expected to be decodable. See the `Decode` trait.
+
+### Futureproof
+
+In Polkadot, runtime extrinsics are said to be future-proof. Basically, that means that actual details of the extrinsic are defined by the runtime, whereas external logic, such as network or storage, treats and handles them as opaque byte vectors.
+
+This allows us to update or extend extrinsic definition by changing the runtime only without forcing clients to update their software.
+
+### Checked vs Unchecked vs Bare
+
+TODO
