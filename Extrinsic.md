@@ -6,6 +6,8 @@ However, default runtime for Polkadot defines extrinsics to be of a certain form
 
 Extrinsics are expected to be decodable. See the `Decode` trait.
 
+**Note:** It may seem strange, but currently, Substrate does not define how extrinsics should be encoded. In case of a Polkadot, extrinsics are formed and encoded in a JS part of the code, so you would not find this in the Rust codebase.
+
 ### Future-proof
 
 In Polkadot runtime, extrinsics are said to be future-proof. Basically, that means that the actual details of the extrinsic are defined by the runtime, whereas external logic, such as network or storage, treats and handles them as opaque byte vectors.
