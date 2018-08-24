@@ -8,7 +8,7 @@ Extrinsics are expected to be decodable. See the `Decode` trait.
 
 ### Future-proof
 
-In Polkadot runtime, extrinsics are said to be future-proof. Basically, that means that actual details of the extrinsic are defined by the runtime, whereas external logic, such as network or storage, treats and handles them as opaque byte vectors.
+In Polkadot runtime, extrinsics are said to be future-proof. Basically, that means that the actual details of the extrinsic are defined by the runtime, whereas external logic, such as network or storage, treats and handles them as opaque byte vectors.
 
 This allows us to update or extend extrinsic definition by changing the runtime only without forcing clients to update their software.
 
