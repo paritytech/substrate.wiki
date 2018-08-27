@@ -1,4 +1,4 @@
-As opposed to a [full client](https://github.com/paritytech/substrate/wiki/Full-client), light client is an operating mode where only the absolute minimum is stored on the disk.
+As opposed to a [full client](https://github.com/paritytech/substrate/wiki/Full-client), _light client_ is an operating mode where only the absolute minimum is stored on the disk.
 
 This mode is especially handy for mobile applications and allows users to synchronize and perform transactions within a reasonable amount of time.
 
