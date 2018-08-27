@@ -1,8 +1,8 @@
 _Extrinsic_ is a Substrate specific generalization of the _transaction_ term from the blockchain world.
 
-In classic cryptocurrency blockchains, blocks usually contain transactions to transfer funds from one account to another. But Substrate is way more flexible than that. Basically, Substrate itself neither expects nor defines any specific transaction format. 
+In classic cryptocurrency blockchains, blocks usually contain transactions to transfer funds from one account to another. But Substrate is way more flexible than that. Basically, Substrate itself neither expects nor defines any specific transaction format. To reflect that, we use the term _extrinsic_ (as opposed to intrinsic) meaning that it's something from the outer world. 
 
-To reflect that, we use the term _extrinsic_ (as opposed to intrinsic) meaning that it's something from the outer world. However, default runtime for Polkadot expects extrinsics to be of a certain format. For more info, see the [Extrinsic Format](https://github.com/paritytech/substrate/wiki/Extrinsic-format).
+For example, default runtime for Polkadot expects extrinsics to be of a certain format. For more info, see the [Extrinsic Format](https://github.com/paritytech/substrate/wiki/Extrinsic-format). Still, please keep in mind that it's not the only possible option. Other chains may define a different format more suitable for their needs.
 
 Extrinsics are expected to be decodable. See the `Decode` trait.
 
