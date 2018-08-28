@@ -1,6 +1,6 @@
-`decl_storage!` is a macro that defines module specific data entries to be stored on-chain. It is part of the initial set of runtime module libraries included in this repository, but is not required for substrate runtimes and is purely a tool for convenience.
+`decl_storage!` is a macro that defines module specific data entries to be stored on-chain. It is part of the initial set of [runtime](https://github.com/paritytech/substrate/wiki/Runtime) module libraries included in this repository, but is not required for [substrate](https://github.com/paritytech/substrate/wiki/Substrate) runtimes and is purely a tool for convenience.
 
-The sole purpose of any blockchain is to provide an interface to store some data in a verifiable and globally irreversible way. When we speak about cryptocurrencies, such storage would typically contain account keys and their actual balances. Generally speaking, you may store arbitrary data, as long as its data type is serializable in [Substrate](https://github.com/paritytech/substrate/wiki/Substrate) terms, i.e. implements `Encode` and `Decode` traits.
+The sole purpose of any blockchain is to provide an interface to store some data in a verifiable and globally irreversible way. When we speak about cryptocurrencies, such storage would typically contain account keys and their actual balances. Generally speaking, you may store arbitrary data, as long as its data type is serializable in substrate terms, i.e. implements `Encode` and `Decode` traits.
 
 Such storage may be altered from runtime when executing an extrinsic, or, in some cases, from the outside.
 
