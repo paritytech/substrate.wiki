@@ -6,4 +6,4 @@ Once bootstrapped, such a network may operate without any maintenance. Individua
 
 However, in the case of a major networking failure, the whole swarm may be temporarily split into several disjoint parts. Whilst such scenario is nearly impossible in a modern world with global connectivity, yet, for blockchain applications, it needs to be always kept in mind, since it may pose a serious threat to chain stability. Consensus algorithms of a chain must be aware of such possibility and must be designed in a way that would resolve the situation in a proper way.
 
-[Substrate](https://github.com/paritytech/substrate/wiki/Substrate) uses libp2p for these purposes.
+[Substrate](https://github.com/paritytech/substrate/wiki/Substrate) uses [libp2p](https://libp2p.io/) for these purposes.
