@@ -4,6 +4,6 @@ The main idea is to have a self-sustaining network environment where every parti
 
 Once bootstrapped, such a network may operate without any maintenance. Individual nodes may join or leave the network at any time, but it does not affect the overall network connectivity. 
 
-However, in the case of a major networking failure, the whole swarm may be temporarily split into several disjoint parts. Whilst such scenario is nearly impossible in a modern world with global connectivity, yet, for blockchain applications, it needs to be always kept in mind, since it may pose a serious threat to chain stability. Consensus algorithms of a chain must be aware of such possibility and must be designed in a way that would resolve the situation in a properly.
+However, in the case of a major networking failure, the whole swarm may be temporarily split into several disjoint parts. Whilst such scenario is nearly impossible in a modern world with global connectivity, yet, for blockchain applications, it needs to be always kept in mind, since it may pose a serious threat to chain stability. Consensus algorithms of a chain must be aware of such possibility and must be designed in a way that would resolve the situation properly.
 
 [Substrate](https://github.com/paritytech/substrate/wiki/Substrate) uses [libp2p](https://libp2p.io/) for these purposes.
