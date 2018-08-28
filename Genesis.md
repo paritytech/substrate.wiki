@@ -4,6 +4,6 @@ Every block in a chain has its parent, but Genesis is special and does not have 
 
 Usually, Genesis acts as a bootstrap for the chain and defines initial values of various system variables, like predefined balances of system accounts, public keys of authorities everyone agrees upon, etc.
 
-In the case of Substrate, Genesis also contains an initial WASM image of the [Runtime](https://github.com/paritytech/substrate/wiki/Runtime).
+In the case of [Substrate](https://github.com/paritytech/substrate/wiki/Substrate), Genesis also contains an initial WASM image of the [Runtime](https://github.com/paritytech/substrate/wiki/Runtime).
 
 TODO: Substrate specifics.
