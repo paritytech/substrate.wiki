@@ -1,4 +1,4 @@
-Substrate is a new generation blockchain framework.
+_Substrate_ is a new generation blockchain framework.
 
 At its heart, Substrate is a combination of three technologies: WebAssembly, Libp2p and AfG Consensus. It is both a library for building new blockchains and a "skeleton key" of a blockchain client, able to synchronize to any Substrate-based chain.
 
