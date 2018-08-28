@@ -1,4 +1,4 @@
-_Extrinsic_ is a Substrate specific generalization of the _transaction_ term from the blockchain world.
+_Extrinsic_ is a [Substrate](https://github.com/paritytech/substrate/wiki/Substrate) specific generalization of the _transaction_ term from the blockchain world.
 
 In classic cryptocurrency blockchains, blocks usually contain transactions to transfer funds from one account to another. But Substrate is way more flexible than that. Basically, Substrate itself neither expects nor defines any specific transaction format. To reflect that, we use the term _extrinsic_ (as opposed to intrinsic) meaning that it's something from the outer world. 
 
