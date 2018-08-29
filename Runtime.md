@@ -1,6 +1,6 @@
 Runtime is a part of the code that defines the business logic of the chain.
 
-It can be viewed as a state transition function for the chain. Runtime may be seen as an independent library with quite a thin API.
+It can be viewed as a state transition function for the chain. Essentially, it is an independent library with quite a thin API.
 
 TODO: Document functions that are required by Substrate.
 
