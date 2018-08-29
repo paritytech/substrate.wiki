@@ -2,7 +2,7 @@ P2P (Peer To Peer) is a common name for a set of technologies used to create dec
 
 The main idea is to have a self-sustaining network environment where every participant (usually called a node) is capable of operating within a network without any prior configuration or interaction with an authority.
 
-Typically, nodes discover each other by sending broadcast messages and exchanging routing information as well as lists of known peers (a neighboring node is called a peer). Also, nodes usually have a list of the bootstrap nodes with known network addresses that are used to populate peer lists for the first time.
+Typically, nodes discover each other by sending broadcast messages and exchanging routing information as well as lists of their known peers (a neighboring node is called a peer). Also, nodes usually have a list of the bootstrap nodes with known network addresses that are used to populate peer lists for the first time.
 
 Once bootstrapped, such a network may operate without any maintenance. Individual nodes may join or leave the network at any time, but it does not affect the overall network connectivity. 
 
