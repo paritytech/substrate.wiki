@@ -14,7 +14,7 @@ In the same manner, you may modify the storage during the block creation phase a
 
 So, the most important thing to understand is that in such persistent storage data is never lost. It may be overwritten by new values, but older ones would still remain in the history.
 
-### How to use `decl_storage!` 
+### How to define `decl_storage!` 
 
 The easiest way to understand the syntax of this macro is to look at examples of how it's used in the real code. Below you may find two examples that were taken from the Substrate modules `runtime/timestamp` and `runtime/system` respectively. Instead of trying to grasp the implementation logic (which is irrelevant here), just pay attention to the overall syntax.
 
@@ -22,7 +22,7 @@ So, `timestamp` module defines its storage to contain three types of values, two
 
 ```rust
 decl_storage! {
-        // Macro implementation magic
+        // Here we implementing the storage for the current module
 	trait Store for Module<T: Trait>;
 
 	pub Now get(now): b"tim:val" => required T::Moment;
@@ -59,3 +59,60 @@ decl_storage! {
 	Digest get(digest): b"sys:dig" => default T::Digest;
 }
 ```
+
+### Accessing values
+
+Accessing values is easy. All you need to do is to use the `StorageValue` type located in the `runtime-support` crate:
+
+```rust
+/// A trait for working with macro-generated storage values under the substrate storage API.
+pub trait StorageValue<T: Codec> {
+	/// The type that get/take return.
+	type Query;
+
+	/// Get the storage key.
+	fn key() -> &'static [u8];
+
+	/// Does the value (explicitly) exist in storage?
+	fn exists() -> bool;
+
+	/// Load the value from the provided storage instance.
+	fn get() -> Self::Query;
+
+	/// Store a value under this key into the provded storage instance.
+	fn put<Arg: Borrow<T>>(val: Arg);
+
+	/// Clear the storage value.
+	fn kill();
+
+	/// Take a value from storage, removing it afterwards.
+	fn take() -> Self::Query;
+}
+```
+
+So, for example, block number from the module above may be accessed like this:
+```rust
+// Accessing value using generic interface.
+// Type would be `Option<T::BlockNumber>`.
+let value = <Number<T>>::get();
+
+// Almost the same, but using generated accessor method. 
+// Since block number is marked as `required` it would 
+// return `T::BlockNumber`, and not the `Option<T::BlockNumber>`.
+let value = Self::block_number();
+```
+
+The only thing that may cause issues is that type parameter `T`. The thing is that you may access stored data from the module's `impl` block. For example, this is how `set_block_number` is defined in the `system` module:
+
+```rust
+impl<T: Trait> Module<T> {
+	/// Set the block number to something in particular. Can be used as an alternative to
+	/// `initialise` for tests that don't need to bother with the other environment entries.
+	#[cfg(any(feature = "std", test))]
+	pub fn set_block_number(n: T::BlockNumber) {
+		<Number<T>>::put(n);
+	}
+}
+```
+
+For more info on the modules see the `decl_module!` macro.
