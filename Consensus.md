@@ -1,4 +1,6 @@
-This is the process by which validators agree upon the next valid block to be added to the relay chain. Once an agreement has been reached, the block is finalised using a forward-verifiable proof. Every block added since the [genesis](https://github.com/paritytech/substrate/wiki/Genesis) of the relay chain will have been through this process, thus maintaining consistency.
+This is the process by which validators agree upon the next valid block to be added to the relay chain.
+
+Once an agreement has been reached, the block is finalised using a forward-verifiable proof. Every block added since the [genesis](https://github.com/paritytech/substrate/wiki/Genesis) of the relay chain will have been through this process, thus maintaining consistency.
 
 The consensus itself is reached using a Byzantine fault-tolerant (BFT) algorithm which requires a proportion of the validators to be in agreement before a block is considered valid. Each block in the relay chain can potentially contain details of transactions from many different [parachains](https://github.com/paritytech/substrate/wiki/Parachains), so a system-wide, consensus-generating mechanism is required.
 
