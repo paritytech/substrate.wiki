@@ -1,1 +1,1 @@
-Welcome to the polkadot wiki!
+Substrate's documentation can now be found here: [https://wiki.parity.io/Parity-Substrate](https://wiki.parity.io/Parity-Substrate)
