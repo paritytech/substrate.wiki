@@ -10,8 +10,8 @@ Where `E` is the quantized account index count:
 
 Given an amount to transfer `A`, you can calculate the lowest amount that is at least `A`, `A'` which will attempt to reclaim `I` as:
 
-`(Q(N / 256 + (E - I), E) + I) * 256 + N % 256`
+`(Q(N / 256 + (E - 1 - I), E) + I) * 256 + N % 256`
 
 Where
 
-`N := Q(A + (256 - 105), 256) + 105`
+`N := Q(A + (256 - 1 - 105), 256) + 105`
