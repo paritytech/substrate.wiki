@@ -10,8 +10,7 @@ Ensure they are stored as `T::AccountId`. In a struct, you'll want to keep it ge
 
 See `staking/lib.rs` and specifically `ValidatorPrefs` for an example of it working in a similar way with with `T::Balance` instead of `T::AccountId`.
 
+> Anything special I need to know about dealing with a hashed value in a struct?
 
-Am I missing something when working with structs (impl or traits that I haven't yet understood)
-anything special I need to know about dealing with a hashed value in a struct
-
-maybe structs are not how you do any of this!!?
+Not really; just ensure it's a generic argument in your struct which is specialised from your module 
+as `T::Hash`.
