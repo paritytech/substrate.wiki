@@ -14,3 +14,7 @@ See `staking/lib.rs` and specifically `ValidatorPrefs` for an example of it work
 
 Not really; just ensure it's a generic argument in your struct which is specialised from your module 
 as `T::Hash`.
+
+> How do I store put strings in storage/accept them as parameters to functions?
+
+In general you should not be using, modifying, working with human-readable strings in the runtime, since human-readability and strict consensus rarely go together. Working with hashes of those strings should generally be fine. However, if you're really insistent on placing human-readable data into the (very expensive Merklised) runtime state, then the way to do it is for convert to some particular encoding (e.g. UTF-8) and provide that byte array to the runtime (as a `Vec<u8>`) to store.
