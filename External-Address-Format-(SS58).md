@@ -22,7 +22,7 @@ Currently, there exist four valid values:
 - 00000001b (1) Polkadot Live (AccountId checksum preimage)
 - 00101010b (42) Generic Substrate wildcard (SS58 checksum preimage)
 - 00101011b (43) Generic Substrate wildcard (AccountId checksum preimage)
-- 01000000b - 11111111b (64-255) Reserved
+- 01000000b - 11111111b (64-255) Reserved for future address format extensions.
 
 The latter two are "wildcard" addresses that are meant to be equally valid on all Substrate networks that support fixed-length addresses and/or indexed addresses. For production networks, however, a network-specific version may be desirable to help avoid the key-reuse between networks and some of the problems that it can cause. Substrate Node will default to printing keys in address type 42, though alternative Substrate-based node implementations (e.g. Polkadot) may elect to default to some other type.
 
