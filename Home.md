@@ -1,1 +1,1 @@
-Substrate's documentation can now be found here: [https://wiki.parity.io/Parity-Substrate](https://wiki.parity.io/Parity-Substrate)
+Substrate's documentation can now be found here: [Substrate Developer Hub](https://substrate.dev)
