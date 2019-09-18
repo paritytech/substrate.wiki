@@ -22,6 +22,8 @@ Currently, there exist four valid values:
 - 00000001b (1) Polkadot Live (AccountId checksum preimage)
 - 00000002b (2) Polkadot Canary (SS58 checksum preimage)
 - 00000003b (3) Polkadot Canary (AccountId checksum preimage)
+- 00010100b (20) Dothereum (SS58 checksum preimage)
+- 00010101b (21) Dothereum (AccountId checksum preimage)
 - 00101010b (42) Generic Substrate wildcard (SS58 checksum preimage)
 - 00101011b (43) Generic Substrate wildcard (AccountId checksum preimage)
 - 01000000b - 11111111b (64-255) Reserved for future address format extensions.
