@@ -23,7 +23,7 @@ Currently, there exist four valid values:
 - 00000010b (2) Polkadot Canary (SS58 checksum preimage)
 - 00000011b (3) Polkadot Canary (AccountId checksum preimage)
 - 00010000b (16) Kulupu (SS58 checksum preimage)
-- 00010001b (16) Kulupu (Reserved)
+- 00010001b (17) Kulupu (Reserved)
 - 00010100b (20) Dothereum (SS58 checksum preimage)
 - 00010101b (21) Dothereum (AccountId checksum preimage)
 - 00101010b (42) Generic Substrate wildcard (SS58 checksum preimage)
