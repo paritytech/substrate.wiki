@@ -16,19 +16,24 @@ That is, the concatenated byte series of address type, address and checksum then
 
 The `<address-type>` is one or more bytes that describe the precise format of the following bytes.
 
-Currently, there exist four valid values:
+Currently, there exist several valid values:
 
-- 00000000b (0) Polkadot Live (SS58 checksum preimage)
-- 00000001b (1) Polkadot Live (AccountId checksum preimage)
-- 00000010b (2) Polkadot Canary (SS58 checksum preimage)
-- 00000011b (3) Polkadot Canary (AccountId checksum preimage)
-- 00010000b (16) Kulupu (SS58 checksum preimage)
-- 00010001b (17) Kulupu (Reserved)
-- 00010100b (20) Dothereum (SS58 checksum preimage)
-- 00010101b (21) Dothereum (AccountId checksum preimage)
-- 00101010b (42) Generic Substrate wildcard (SS58 checksum preimage)
-- 00101011b (43) Generic Substrate wildcard (AccountId checksum preimage)
-- 01000000b - 11111111b (64-255) Reserved for future address format extensions.
+- 00000000b..00110000b (0..48): Account/address identifiers on networks:
+  - 00000000b (0) Polkadot Live (SS58 checksum preimage)
+  - 00000001b (1) Polkadot Live (AccountId checksum preimage)
+  - 00000010b (2) Polkadot Canary (SS58 checksum preimage)
+  - 00000011b (3) Polkadot Canary (AccountId checksum preimage)
+  - 00010000b (16) Kulupu (SS58 checksum preimage)
+  - 00010001b (17) Kulupu (Reserved)
+  - 00010100b (20) Dothereum (SS58 checksum preimage)
+  - 00010101b (21) Dothereum (AccountId checksum preimage)
+  - 00101010b (42) Generic Substrate wildcard (SS58 checksum preimage)
+  - 00101011b (43) Generic Substrate wildcard (AccountId checksum preimage)
+- 00110000b..01000000b (48..64): Bare public keys of primary cryptography 
+  - 00110000b (48) Schnorr/Ristretto 25519 ("S/R 25519") key
+  - 00110001b (49) Edwards Ed25519 key
+  - 00110010b (50) ECDSA SECP256k1 key
+- 01000000b..11111111b (64-255) Reserved for future address format extensions.
 
 The latter two are "wildcard" addresses that are meant to be equally valid on all Substrate networks that support fixed-length addresses and/or indexed addresses. For production networks, however, a network-specific version may be desirable to help avoid the key-reuse between networks and some of the problems that it can cause. Substrate Node will default to printing keys in address type 42, though alternative Substrate-based node implementations (e.g. Polkadot) may elect to default to some other type.
 
