@@ -14,6 +14,11 @@ The fact that the options are provided does not mean we endorse doing so, in fac
 - `system_addReservedPeer` - add reserved node.
 - `system_removeReservedPeer` - removed reserved node.
 
+Other RPCs are not so much dangerous but can take a long time to execute, potentially blocking the client from syncing. These include:
+
+- `state_getKeys` - get all the keys in the state with a particular prefix.
+- `state_getPairs` - get all the keys in the state with a particular prefix together with their values.
+
 It's critical to filter out these kind of calls if the requests are coming from untrusted users. The way to do it is through a JSON-RPC proxy that is able to inspect calls and only pass through whitelisted set of APIs.
 
 Here is an example configuration file for `jsonrpc-proxy`:
