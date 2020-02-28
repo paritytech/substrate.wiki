@@ -1,9 +1,8 @@
 # Towards Substrate 2.0
 
-Owners: Ben, Martin
+Owners: Ben (@gnunicorn), Martin (@s3krit)
 
-Accepted blockers past freeze:
- - https://github.com/paritytech/substrate/issues/4961
+[Accepted blockers past freeze in #4961](https://github.com/paritytech/substrate/issues/4961)
 
 ## Conditions apply
 
@@ -40,3 +39,9 @@ Same as for alpha, released versions of crates are prefixed with `-beta.` and th
 ### Release
 
 Once we have a beta running smoothly and are confident it is stable enough, we release the creates as `2.0` (or their respective release number, sometimes `0.8.0`) to crates.io. The feature freeze ends.
+
+## Process to get PRs merged during the freeze
+
+If you have a [pre-defined feature-change](https://github.com/paritytech/substrate/issues/4961), cleanup, bug-, documentation-, CI- or  hotfix, just raise the PR as usual and get it reviewed–don't forget to put the appropriate `B- and`F-` labels on it!
+
+Once it is ready to merge please tag it with `A8-looksgood` (and remove the `A0-review`) and assign it to the `2.0` milestone. That milestone list is what we are merging from. Because of that, we might still have requests (like merging latest upstream), so keep an eye out on your PR. We might also change the tags accordingly, just switch it back to `A8-looksgoood` whenever you fixed it and we'll get on it.
