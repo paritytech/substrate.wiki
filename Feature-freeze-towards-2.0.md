@@ -42,6 +42,6 @@ Once we have a beta running smoothly and are confident it is stable enough, we r
 
 ## Process to get PRs merged during the freeze
 
-If you have a [pre-defined feature-change](https://github.com/paritytech/substrate/issues/4961), cleanup, bug-, documentation-, CI- or  hotfix, just raise the PR as usual and get it reviewed–don't forget to put the appropriate `B- and`F-` labels on it!
+If you have a [pre-defined feature-change](https://github.com/paritytech/substrate/issues/4961), cleanups (this includes not-too-involved refactors and API changes during `alpha`-phase), bug-, documentation-, CI- or  hotfix, just raise the PR as usual and get it reviewed–don't forget to put the appropriate `B- and`F-` labels on it!
 
 Once it is ready to merge please tag it with `A8-looksgood` (and remove the `A0-review`) and assign it to the `2.0` milestone. That milestone list is what we are merging from. Because of that, we might still have requests (like merging latest upstream), so keep an eye out on your PR. We might also change the tags accordingly, just switch it back to `A8-looksgoood` whenever you fixed it and we'll get on it.
