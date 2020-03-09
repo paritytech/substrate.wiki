@@ -20,23 +20,19 @@ Currently, there exist several valid values:
 
 - 00000000b..00110000b (0..48): Account/address identifiers on networks:
   - 00000000b (0) Polkadot Live (SS58 checksum preimage)
-  - 00000001b (1) Polkadot Live (AccountId checksum preimage)
   - 00000010b (2) Polkadot Canary (SS58 checksum preimage)
-  - 00000011b (3) Polkadot Canary (AccountId checksum preimage)
   - 00000111b (7) Edgeware/Berlin (SS58 checksum preimage)
   - 00010000b (16) Kulupu (SS58 checksum preimage)
   - 00010001b (17) Kulupu (Reserved)
   - 00010100b (20) Dothereum (SS58 checksum preimage)
-  - 00010101b (21) Dothereum (AccountId checksum preimage)
   - 00101010b (42) Generic Substrate wildcard (SS58 checksum preimage)
-  - 00101011b (43) Generic Substrate wildcard (AccountId checksum preimage)
 - 00110000b..01000000b (48..64): Bare public keys of primary cryptography 
   - 00110000b (48) Schnorr/Ristretto 25519 ("S/R 25519") key
   - 00110001b (49) Edwards Ed25519 key
   - 00110010b (50) ECDSA SECP256k1 key
 - 01000000b..11111111b (64-255) Reserved for future address format extensions.
 
-The latter two are "wildcard" addresses that are meant to be equally valid on all Substrate networks that support fixed-length addresses and/or indexed addresses. For production networks, however, a network-specific version may be desirable to help avoid the key-reuse between networks and some of the problems that it can cause. Substrate Node will default to printing keys in address type 42, though alternative Substrate-based node implementations (e.g. Polkadot) may elect to default to some other type.
+The latter (42) is a "wildcard" address that is meant to be equally valid on all Substrate networks that support fixed-length addresses. For production networks, however, a network-specific version may be desirable to help avoid the key-reuse between networks and some of the problems that it can cause. Substrate Node will default to printing keys in address type 42, though alternative Substrate-based node implementations (e.g. Polkadot) may elect to default to some other type.
 
 ## Address Formats for Substrate
 
@@ -65,13 +61,6 @@ Several potential checksum strategies exist within Substrate, giving different l
 
 In all cases for Substrate, the [Blake2-256](https://en.wikipedia.org/wiki/BLAKE_(hash_function)) hash function is used. The variants simply select the preimage used as the input to the hash function and the number of bytes taken from its output.
 
-The bytes used are always the left most bytes. The input to be used is one of:
-
-- **SS58**: The non-checksum portion of the SS58 byte series used as input to the base-58 function, i.e. `concat( <address-type>, <address> )`.
-- **AccountID**: The actual 32-byte account identifier. For externally controlled accounts, this is the public key.
-
-In both cases, a context prefix of `0x53533538505245`, (the string `SS58PRE`) is prepended to the input to give the final hashing preimage.
+The bytes used are always the left most bytes. The input to be used is the non-checksum portion of the SS58 byte series used as input to the base-58 function, i.e. `concat( <address-type>, <address> )`. A context prefix of `0x53533538505245`, (the string `SS58PRE`) is prepended to the input to give the final hashing preimage.
 
 The advantage of using more checksum bytes is simply that more bytes provide a greater degree of protection against input errors and index alteration at the cost of widening the textual address by an extra few characters. For the account ID form, this is insignificant and therefore no 1-byte alternative is provided. For the shorter account-index formats, the extra byte represents a far greater portion of the final address and so it is left for further up the stack (though not necessarily the user themself) to determine the best tradeoff for their purposes.
-
-The advantages of using the SS58 preimage format is that the resultant address may be trivially checked for validity, even when offline. However, when combining this with the account-index short-forms, the format doesn't manage the concern that the same index may eventually represent a different underlying address, perhaps one that the original owner doesn't hold. Using the AccountID preimage format means that any change in the underlying account-id must have the same initial portion of hash-output as the original account-id. At lower sizes of checksum, this does little more than prevent accidentally using an old SS58 address. For higher sizes it provides modest, but quantifiable, security against a casual attacker, requiring the attacker to find an address whose Blake2 hash that shares upto 8 bytes with the original.
