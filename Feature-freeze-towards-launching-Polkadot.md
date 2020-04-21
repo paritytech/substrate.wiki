@@ -1,4 +1,4 @@
-# Towards Substrate 2.0 / Polkadot
+# Towards launching Polkadot / releasing Substrate 2.0
 
 Owners: Ben (@gnunicorn), Martin (@s3krit)
 
