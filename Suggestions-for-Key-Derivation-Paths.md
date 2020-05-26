@@ -24,7 +24,7 @@ Typical sub-paths off of `//pub` include:
 
 ### Hot
 
-It may be useful to have a separate set of hot wallets since the private key may be derived and placed on a hot device such that the secrets can be derived from `P` in case of loss, and yet the cold root phrase is never compromised on the hot device.
+It may be useful to have a separate set of hot wallets since the private key may be derived and placed on a hot device such that the secrets can be derived from `P` in case of loss, and yet the cold root phrase is never compromised by being present on the hot device.
 
 These wallets are derived from a hard path `//hot`. Right now the only way of moving this from a cold device is to use `subkey` on a cold device:
 
