@@ -14,7 +14,7 @@ We call this the *_Network_ Root*, which should not be confused with the *Root*,
 
 ### Public
 
-Following this, we immediately branch into keys that we want to be public using a hard derivated path `pub`. All keys from this path will use soft derivation. This address may be published to allow others to determine and verify typical public keys.
+Following this, we immediately branch into keys that we want to be public using a hard derived path `pub`. All keys beyond this path will use soft derivation. This address may be published to allow others to determine and verify typical public keys.
 
 Typical sub-paths off of `//pub` include:
 - `/id`: The main public identity of the individual/organisation.
