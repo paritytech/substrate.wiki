@@ -32,7 +32,7 @@ These wallets are derived from a hard path `//hot`. Right now the only way of mo
 > subkey inspect "P//polkadot//hot"
 ```
 
-And then manually copy the secret seed into the hot device. Support for important derived secret keys from Parity Signer into Polkadot JS Apps is planned.
+And then manually copy the secret seed into the hot device. Support for importing derived secret keys from Parity Signer into Polkadot JS Apps is planned.
 
 ### Hot Public Paths
 
