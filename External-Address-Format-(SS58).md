@@ -74,7 +74,7 @@ The advantage of using more checksum bytes is simply that more bytes provide a g
 
 ## Primary, secondary and bare types
 
-The table above and, more canonically, [the codebase](https://github.com/paritytech/substrate/blob/master/primitives/core/src/crypto.rs#L432-L461) express the status of the first 64 external address formats, known as the primary formats. A set of secondary formats exists that use multibyte addresses, identifiable by the most significant bit of the leftmost byte being set.
+The table above and, more canonically, [the codebase](https://github.com/paritytech/substrate/blob/master/primitives/core/src/crypto.rs#L432-L461) as well as [the registry](https://github.com/paritytech/substrate/blob/master/ss58-registry.json) express the status of the first 64 external address formats, known as the primary formats. A set of secondary formats exists that use multibyte addresses, identifiable by the most significant bit of the leftmost byte being set.
 
 In this case, an additional byte is used to form a 15-bit value (0..32767), identifying the address type. These 32 thousand or so types are called *secondary* address types.
 
