@@ -59,4 +59,13 @@ The advantage of using more checksum bytes is simply that more bytes provide a g
 
 The table above and, more canonically, [the codebase](https://github.com/paritytech/substrate/blob/master/primitives/core/src/crypto.rs#L432-L461) as well as [the registry](https://github.com/paritytech/substrate/blob/master/ss58-registry.json) express the status of the account/address/network identifiers (*identifiers*).
 
-*Identifiers* up to value 64 may be expressed in a *simple* format address, in which the LSB byte of the identifier value is expressed as the first byte of the encoded address. For identifiers of between 64 and 16,383, the *full* format address must be used, which encodes the 14-bit value as the lower 6 bits of the first byte and the full 8 bits of the second. Identifiers of 16384 and beyond are not currently supported.
+*Identifiers* up to value 64 may be expressed in a *simple* format address, in which the LSB byte of the identifier value is expressed as the first byte of the encoded address.
+
+For identifiers of between 64 and 16,383, the *full* format address must be used.
+
+The encoding of this is slightly fiddly; the 14-bit identifier `0bHHHHHHMMLLLLLL` is expressed in the first two prefix bytes as:
+
+- `0b01LLLLLL`
+- `0bMMHHHHHH`
+
+Identifiers of 16384 and beyond are not currently supported.
