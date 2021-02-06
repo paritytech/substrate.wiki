@@ -63,9 +63,11 @@ The table above and, more canonically, [the codebase](https://github.com/parityt
 
 For identifiers of between 64 and 16,383, the *full* format address must be used.
 
-The encoding of this is slightly fiddly; the 14-bit identifier `0bHHHHHHMMLLLLLL` is expressed in the first two prefix bytes as:
+The encoding of this is slightly fiddly since we encode as LE, yet the first two bits (which should encode 64s and 128s) are already used up with the necessary `01` prefix. We treat the first two bytes as a 16 bit sequence, and we disregard the first two bits of that (since they're already fixed to be `01`. With the remaining 14 bits, we encode our identifier value as little endian, with the assumption that the two missing higher order bits are zero. This effectively spreads the low-order byte across the boundary between the two bytes.
+
+Thus the 14-bit identifier `0b00HHHHHH_MMLLLLLL` is expressed in the two bytes as:
 
 - `0b01LLLLLL`
-- `0bMMHHHHHH`
+- `0bHHHHHHMM`
 
 Identifiers of 16384 and beyond are not currently supported.
