@@ -18,7 +18,7 @@ The `<address-type>` is one or more bytes that describe the precise format of th
 
 Currently, there exist several valid values:
 
-- 00000000b..=00101111b (0..=63 inclusive): Simple account/address/network identifier. The byte can be interpreted directly as such an identifier.
+- 00000000b..=00111111b (0..=63 inclusive): Simple account/address/network identifier. The byte can be interpreted directly as such an identifier.
 - 01000000b..=01111111b (64..=127 inclusive) Full address/address/network identifier. The low 6 bits of this byte should be treated as the upper 6 bits of a 14 bit identifier value, with the lower 8 bits defined by the following byte. This works for all identifiers up to 2**14 (16,383).
 - 10000000b..=11111111b (128..=255 inclusive) Reserved for future address format extensions.
 
