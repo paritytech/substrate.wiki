@@ -1,3 +1,7 @@
-Substrate's main documentation can now be found here: [Substrate Developer Hub](https://substrate.dev)
+Substrate's primary documentation can now be found on the Substrate Developer Hub:
 
-This Substrate GitHub wiki contains some "living" documents which may be maintained more easily by the development community.
+### https://docs.substrate.io
+
+You can find the `rust docs` built from of master, and a few other recent releases here:
+
+### https://paritytech.github.io/substrate/
